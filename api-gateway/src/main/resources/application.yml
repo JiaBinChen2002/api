@@ -1,0 +1,85 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: api-gateway # 当前应用作为消费者注册到 nacos
+  cloud:
+    gateway:
+      routes:
+#        - id: path_route
+#          uri: http://localhost:8123
+#          predicates:
+#            - Path=/api/**
+#          filters:
+#            - name: RequestRateLimiter
+#              args:
+#                bucket4j-rate-limiter.capacity: 20
+#                bucket4j-rate-limiter.refillTokens: 10
+#                bucket4j-rate-limiter.refillPeriod: 1
+#                bucket4j-rate-limiter.refillPeriodUnit: SECONDS
+#                bucket4j-rate-limiter.requestedTokens: 1
+#                key-resolver: "#{@userKeyResolver}"
+dubbo:
+  application:
+    # 设置应用的名称
+    name: dubbo-springboot-demo-provider
+  # 指定使用 Dubbo 协议，且端口设置为 -1，表示随机分配可用端口
+  protocol:
+    name: dubbo
+    port: -1
+  registry:
+    # 配置注册中心为 Nacos，使用的地址是 nacos://localhost:8848
+    id: nacos-registry
+    address: nacos://localhost:8848
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: trace
+#spring:
+#  cloud:
+#    gateway:
+#      routes:
+#        - id: weight_high
+#          uri: https://weighthigh.org
+#          predicates:
+#          - Weight=group1, 8
+#        - id: weight_low
+#          uri: https://weightlow.org
+#          predicates:
+#          - Weight=group1, 2
+#        - id: study
+#          uri: http://yupi.icu
+#          predicates:
+            # - Path=/red # 精确匹配
+            # - Cookie=mycookie,mycookievalue # 基于Cookie的断言
+            # - After=2017-01-20T17:42:47.789-07:00[America/Denver]
+            # - Before=2017-01-20T17:42:47.789-07:00[America/Denver]
+            # - Between=2017-01-20T17:42:47.789-07:00[America/Denver], 2017-01-21T17:42:47.789-07:00[America/Denver]
+            # - Header=X-Request-Id, \d+
+            # - Host=**.somehost.org,**.anotherhost.org
+            # - Method=GET,POST
+            # - Path=/red/{segment},/blue/{segment}   # 能捕获值
+            # - Query=green # 捕获有green查询参数的请求
+            # - Query=red, gree. # url中是否包含名为red的查询参数并且该参数的值必须匹配正则表达式 gree.
+            # - RemoteAddr=192.168.1.1/24
+            # - XForwardedRemoteAddr=192.168.1.1/24
+#        - id: circuitbreaker_route
+#          uri: lb://backing-service:8088
+#          predicates:
+#            - Path=/consumingServiceEndpoint/{*segments}
+#          filters:
+#          - name: CircuitBreaker
+#            args:
+#              name: myCircuitBreaker
+#              fallbackUri: forward:/inCaseOfFailureUseThis/{segments}
+#              statusCodes:
+#                - 500
+#                - "NOT_FOUND"
+# 通过这种细的日志排查走的哪个断言
+# 以下配置指定了应用的名称、使用的协议（Dubbo）、注册中心的类型（Nacos）和地址
+
